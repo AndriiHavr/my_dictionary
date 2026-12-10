@@ -1,16 +1,32 @@
 {
-  "name": "my_dictionarry",
-  "version": "1.0.0",
-  "description": "Name: \"My dic\"(dictionary)",
-  "main": "exList.js",
+  "name": "lml-dictionary",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "npm run build:packages && concurrently -n web,api -c cyan,green \"npm run dev:web\" \"npm run dev:api\"",
+    "dev:web": "npm run dev --workspace @lml/web",
+    "dev:api": "npm run dev --workspace @lml/api",
+    "build:packages": "npm run build --workspace @lml/contracts && npm run build --workspace @lml/database",
+    "build": "npm run build:packages && npm run build --workspace @lml/api && npm run build --workspace @lml/web",
+    "test": "npm run build:packages && npm run test --workspace @lml/contracts && npm run test --workspace @lml/api && npm run test --workspace @lml/web",
+    "typecheck": "npm run build:packages && npm run typecheck --workspaces --if-present",
+    "db:migrate": "npm run db:migrate --workspace @lml/database",
+    "import:legacy": "tsx packages/database/src/import-legacy.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "mongodb": "^6.8.0"
-    
+  "devDependencies": {
+    "concurrently": "9.2.5",
+    "prettier": "3.7.4",
+    "tsx": "^4.21.0",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

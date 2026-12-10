@@ -1,0 +1,5 @@
+node_modules
+dist
+coverage
+legacy-v1/exList.js
+package-lock.json

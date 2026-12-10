@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: lml-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: lml
+      POSTGRES_USER: lml
+      POSTGRES_PASSWORD: lml
+    ports:
+      - "5432:5432"
+    volumes:
+      - lml-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lml -d lml"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  lml-postgres-data:
